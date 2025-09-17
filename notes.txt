@@ -8,3 +8,109 @@ Day 1
 6) go to the folder Javascript-basic-2025 and 
 7) run npm install
 8) npm run dev
+
+Day 19
+--------
+event propagation
+event bubbling & capturing phase
+event.stopPropagation()
+event.stopImmediatePropagation()
+preventing-default-event-actions
+event.preventDefault();
+event-delegation-dynamic-events
+keyboard-events
+
+
+🔁 Event Propagation in JavaScript
+
+	DOM events go through three phases when triggered:
+
+	Capturing Phase (a.k.a. capture phase):
+
+	The event travels from the top (document) down to the target element.
+
+	Target Phase:
+
+	The event reaches the target element where the event occurred.
+
+	Bubbling Phase:
+
+	The event bubbles back up from the target element to the top (document).
+
+
+
+	We have three phase for our eevent propagate, first phase is capturing phase (event goes down to the element), 
+	second phase is target phase(wether the event reaches the target element), third phase is bubbling phase (whether the event up for the elemet)
+
+	buubling phase is better than capturing phase , so if we make the third option of addEventListner is false (which is by default) 
+	means we want to use bubbling phase , or suppose we  make true third parameter , we want to use capturing phase
+	
+	
+	1. ✅ Using true (Capture Phase):
+		one.addEventListener("click", handleClick, true);
+		two.addEventListener("click", handleClick, true);
+		three.addEventListener("click", handleClick, true);
+			
+		These handlers will be invoked during the capturing phase.
+		So if you click on three, the order of invocation will be:
+	    one → two → three
+		
+	2. ✅ Using false (Bubbling Phase - Default):
+		one.addEventListener("click", handleClick, false);
+		two.addEventListener("click", handleClick, false);
+		three.addEventListener("click", handleClick, false);
+		
+		These handlers will be invoked during the bubbling phase.
+      So if you click on three, the order of invocation will be:
+	   three → two → one
+	   
+	   📊 Visual Summary:
+		Phase	       				useCapture (true)			useCapture (false)
+		Capturing	    			✅ YES						❌ NO
+		Bubbling	    			❌ NO						✅ YES (default)
+		Event Order on Click three	one → two → three			three → two → one
+		
+		🧠 Why does this matter?
+
+			Capture phase is useful when you want to intercept an event before it reaches the target.
+
+			Bubbling phase is typically used more often, as it aligns with how most UI frameworks handle events.
+
+			You can also stop propagation using event.stopPropagation() if you want to prevent further handlers.
+			
+			if you use below example, then you will see the order of capturing and bubbling
+		
+		----------------------
+		
+		function handleClick(event) {
+		   console.log(event.target);
+		  console.log(event.currentTarget);
+		}
+
+		Key Tips
+
+		Use event.currentTarget to know which element the event listener is on.
+
+		Use event.target to know which element was actually clicked.
+
+		Use capture: true for capturing phase, false (default) for bubbling.
+	
+	
+*/
+
+
+/*
+  // will stop propagation on next level
+  // event.stopPropagation();
+  // will stop immidiate propagation as well , means only one event handler will call, other attached will be avoided
+  // event.stopImmediatePropagation();
+  // stp default behaviour
+  event.preventDefault();
+
+*/
+
+/*
+/* using of event delegation taking the advantage of bubbling effect, 
+  and we are hanling event on parent once , and taking advanctage on child
+*/
+*/
