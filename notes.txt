@@ -8,3 +8,19 @@ Day 1
 6) go to the folder Javascript-basic-2025 and 
 7) run npm install
 8) npm run dev
+
+Day 21
+----
+access-forms-and-elements
+submit-event-formdata
+transform-formdata (using query string and json)
+fetch-api-formdata (send form data):
+
+/* 
+We can attach addEventlistner on formData as well , and always remmebr you shuld inilize formdata inside the submit function always. 
+this is the part of form 
+so if you see event,target --> it will refer form 
+and if you see event.formData --> it will refer to own instance
+First handlesubmit called , and once formdata variabe is constrcuted , it will call immediatly formData eventlistner, then it will again call , the submit function further
+
+*/
