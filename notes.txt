@@ -8,3 +8,74 @@ Day 1
 6) go to the folder Javascript-basic-2025 and 
 7) run npm install
 8) npm run dev
+
+
+
+Prototypes and .__proto__ ([[prototype]])
+prototype chain, inheritance achiving by protptypl way
+Constructor Functions and ‘new’ 
+class members and new keyword
+function constructor and new  (image added in project please ss for the pictoriul representaion)
+
+
+Inheritance means one object can access the properties and method of another object, this terminology called inheritance. 
+We can achieve inheritance in different language by classical way or other ways, but in JavaScript it is archived by only prototypal way. 
+
+Every Object has prototype property , which keep the reference of another object.
+Every JavaScript object has a one prototype property (__proto__), which makes inheritance possible in JavaScript. 
+
+When a certain method or property is called , the search starts in the object itself first , if it is not found , theSearch moves on the object's prototype(__Proto__), its continue until the method or properties is found that is called prototype chain.
+
+whenever you need to know who has created object you can acces the constructor which will give the creator name.
+
+Note:-
+======
+Never ever use __proto__ property , it is not for us, it is used by JS internally.
+Every function has two prototype property (prototype) and (__prto__).
+Developer will always  use prototype property(prototype) property not prototype(__proto__) property , both has same purpose . 
+The Prototype property(prototype) in function is where we put methods and properties that we want in other object to inherit.
+classes are nothing but it is suger syntax or easy syntax for function constructor
+
+when you create object by function constructor or class( class is again function , behind the scene) what js do 
+
+js 
+----
+function XYZFunction() {}
+
+let instanceObj = new XYZFunction()
+// here Javascript do for you
+instanceObj.__proto__ = XYZFunction.prototype
+
+sp always add function in function prototype , so they will be availabel for you to acces , because Javascript alreadty set function prototype for you.
+
+XYZFunction.method1 = function(){}
+XYZFunction.method2 = function(){}
+XYZFunction.method3 = function(){}
+
+instanceObj.method1() // will work
+instanceObj.method2() // will work
+instanceObj.method3() // will work
+
+
+
+How JS handle __proto__
+========================
+function Employee(){}
+
+var sarang = new Employee();
+
+// behind the scene JS assign it
+sarang.__proto__ = Employee.prototype;
+
+// so same kind , 
+Employee type function is created by Function constructor .
+Employee.__proto__ = Function.prototype
+  
+// and Function type constructor, is created by
+Function.__proto__ = Object.prototype
+
+// now we reached on base object , so this most parent now, if we search again  we will  get null
+ 							
+Object.prototype.__proto__ = null;
+
+
