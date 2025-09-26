@@ -8,3 +8,9 @@ Day 1
 6) go to the folder Javascript-basic-2025 and 
 7) run npm install
 8) npm run dev
+
+
+Day 25
+--------
+Setting __proto__ with Object.create()
+Inheritance with Javascript
