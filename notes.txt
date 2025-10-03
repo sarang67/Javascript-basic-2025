@@ -8,3 +8,83 @@ Day 1
 6) go to the folder Javascript-basic-2025 and 
 7) run npm install
 8) npm run dev
+
+
+Promises and the Fetch API
+Consuming Promises
+Chaining Promises
+Handling Rejected Promises (handling error in the promise) and finally()
+Throwing Errors Manually
+handeling error 
+chaining operator ?
+
+
+
+✅ Create and throw a manual error:
+    throw new Error('Some error occurred');
+
+🔍 Explanation:
+
+    new Error('Some error occurred'): This creates a new Error object with a custom message.
+
+    throw: This throws the error, stopping further execution unless it’s caught.
+
+ usinh try catch block
+ ---------------------   
+
+try {
+  throw new Error('Something went wrong!');
+} catch (err) {
+  console.error('Caught error:', err.message);
+}    
+
+using promise
+fetch
+    .then(()=>{
+        throw new Error('Something went wrong!');
+    }).
+    .catch((err)=>{
+        console.error('Caught error:', err.message);
+    })
+
+
+✅ Basic Example of Optional Chaining
+
+const user = {
+  name: 'Alice',
+  address: {
+    city: 'Wonderland',
+  }
+};
+
+// Safe access using optional chaining
+const city = user.address?.city;
+console.log(city); // "Wonderland"
+
+const zip = user.address?.zip;
+console.log(zip); // undefined (instead of throwing an error)
+
+Without optional chaining, trying to access user.address.zip when address is undefined would throw an error. With ?., it safely returns undefined.
+
+🛑 Without Optional Chaining (unsafe)
+const user = {};
+console.log(user.address.city); // ❌ TypeError: Cannot read property 'city' of undefined
+
+
+✅ Example: Optional Chaining with Object’s Nested Array
+
+const user = {
+  name: 'Alice',
+  posts: [
+    { id: 1, title: 'First Post' },
+    { id: 2, title: 'Second Post' }
+  ]
+};
+
+// Access the title of the first post safely
+const firstPostTitle = user.posts?.[0]?.title;
+console.log(firstPostTitle); // "First Post"
+
+// Try to access a third post safely
+const thirdPostTitle = user.posts?.[2]?.title;
+console.log(thirdPostTitle); // undefined (no error)
